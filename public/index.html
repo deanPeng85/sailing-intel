@@ -1,0 +1,210 @@
+Index · HTML
+Copy
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAIL INTEL · 全球帆船情报</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+body { background: #040d1a; color: #e8f4fd; font-family: 'Source Sans 3', sans-serif; min-height: 100vh; }
+ 
+.header { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid #1a3a5a; background: linear-gradient(180deg, #061428 0%, transparent 100%); }
+.logo-row { display: flex; align-items: center; gap: 12px; }
+.logo-icon { font-size: 28px; }
+.logo-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; letter-spacing: 0.15em; color: #7dd3fc; }
+.logo-sub { font-size: 11px; color: #4a7fa0; letter-spacing: 0.12em; margin-top: 2px; }
+.date-box { font-size: 11px; color: #4a7fa0; background: #0a1e35; border: 1px solid #1a3a5a; border-radius: 6px; padding: 5px 11px; }
+ 
+.hero { text-align: center; padding: 60px 20px 50px; }
+.wave { color: #1a4a6a; font-size: 18px; letter-spacing: 4px; margin: 10px 0; }
+.hero-title { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: #7dd3fc; margin: 20px 0 10px; }
+.hero-sub { font-size: 13px; color: #4a8aaa; margin-bottom: 24px; letter-spacing: 0.1em; }
+.coverage { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+.cov-item { font-size: 11px; color: #2a6a8a; background: #091828; border: 1px solid #1a3a5a; border-radius: 20px; padding: 4px 12px; }
+.cta-btn { background: linear-gradient(135deg, #0ea5e9, #0369a1); color: #fff; border: none; border-radius: 8px; padding: 14px 36px; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 4px 24px #0ea5e944; font-family: inherit; transition: transform 0.15s; }
+.cta-btn:hover { transform: translateY(-2px); }
+.cta-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+ 
+.loading-box { text-align: center; padding: 80px 20px; }
+.spinner { width: 44px; height: 44px; border: 3px solid #1a3a5a; border-top: 3px solid #0ea5e9; border-radius: 50%; margin: 0 auto 20px; animation: spin 0.8s linear infinite; }
+.loading-text { font-size: 16px; color: #7dd3fc; margin-bottom: 8px; }
+.loading-hint { font-size: 11px; color: #2a5a7a; margin-top: 8px; }
+ 
+.error-box { text-align: center; padding: 40px; color: #f87171; }
+.retry-btn { margin-top: 14px; background: #991b1b; color: #fff; border: none; border-radius: 6px; padding: 8px 20px; cursor: pointer; font-size: 13px; font-family: inherit; }
+ 
+.results { padding: 18px; max-width: 960px; margin: 0 auto; animation: fadeIn 0.5s ease; }
+.highlight { background: linear-gradient(135deg, #0a2a4a, #0c3050); border: 1px solid #1a5a8a; border-left: 4px solid #0ea5e9; border-radius: 8px; padding: 13px 16px; margin-bottom: 18px; display: flex; gap: 12px; }
+.hl-label { font-size: 10px; color: #0ea5e9; font-weight: 700; letter-spacing: 0.12em; white-space: nowrap; margin-top: 2px; }
+.hl-text { font-size: 13px; color: #bae6fd; line-height: 1.6; }
+ 
+.stats-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.stat-chip { background: #091828; border: 1px solid #1a3a5a; border-radius: 6px; padding: 6px 12px; font-size: 11px; color: #4a8aaa; }
+.stat-num { font-size: 16px; font-weight: 700; color: #7dd3fc; display: block; }
+ 
+.filter-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+.filter-btn { background: #0a1e35; border: 1px solid #1a3a5a; color: #4a8aaa; border-radius: 20px; padding: 4px 13px; font-size: 11px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+.filter-btn:hover, .filter-btn.active { background: #0369a1; border-color: #0ea5e9; color: #fff; }
+ 
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.card { background: linear-gradient(135deg, #081525, #0a1d30); border: 1px solid #1a3a5a; border-radius: 10px; padding: 13px 15px; transition: border-color 0.2s, transform 0.15s; animation: fadeIn 0.4s ease; }
+.card:hover { border-color: #1a5a8a; transform: translateY(-2px); }
+.card-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.region-tag { font-size: 9px; border: 1px solid; border-radius: 4px; padding: 2px 7px; font-weight: 700; }
+.source-tag { font-size: 9px; color: #2a5a7a; margin-left: auto; }
+.card-title { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: #bae6fd; line-height: 1.5; margin-bottom: 4px; }
+.card-en { font-size: 9px; color: #2a5a7a; margin-bottom: 8px; font-style: italic; }
+.card-summary { font-size: 11px; color: #7aa8c4; line-height: 1.7; }
+ 
+.refresh-row { text-align: center; margin-top: 24px; padding-bottom: 24px; }
+.refresh-btn { background: transparent; border: 1px solid #1a3a5a; color: #4a8aaa; border-radius: 6px; padding: 8px 20px; cursor: pointer; font-size: 12px; font-family: inherit; transition: all 0.15s; }
+.refresh-btn:hover { border-color: #0ea5e9; color: #7dd3fc; }
+</style>
+</head>
+<body>
+ 
+<div class="header">
+  <div class="logo-row">
+    <span class="logo-icon">⛵</span>
+    <div>
+      <div class="logo-title">SAIL INTEL</div>
+      <div class="logo-sub">全球帆船每日情报站</div>
+    </div>
+  </div>
+  <div class="date-box" id="dateBox"></div>
+</div>
+ 
+<div id="app"></div>
+ 
+<script>
+document.getElementById('dateBox').textContent = new Date().toLocaleDateString('zh-CN', {
+  year: 'numeric', month: 'long', day: 'numeric', weekday: 'short'
+});
+ 
+const regionStyle = {
+  'Europe':   { bg: '#4fc3f722', color: '#4fc3f7', border: '#4fc3f755' },
+  'Americas': { bg: '#81c78422', color: '#81c784', border: '#81c78455' },
+  'Asia':     { bg: '#ffb74d22', color: '#ffb74d', border: '#ffb74d55' },
+  'Global':   { bg: '#ce93d822', color: '#ce93d8', border: '#ce93d855' },
+};
+const impLabel = { 1: '', 2: '⚡', 3: '🔥' };
+const catLabel = { race: '🏆 赛事', industry: '⛵ 产业', sea: '🌏 东南亚', tech: '🔧 科技' };
+ 
+let data = null;
+let filter = 'all';
+ 
+function render() {
+  document.getElementById('app').innerHTML = data ? renderResults() : renderHero();
+  attachEvents();
+}
+ 
+function renderHero() {
+  return `<div class="hero">
+    <div class="wave">〰〰〰〰〰〰〰〰〰〰</div>
+    <div class="hero-title">今日情报，一键生成</div>
+    <div class="hero-sub">AI 实时搜索 · 全球覆盖 · 中文摘要</div>
+    <div class="coverage">
+      <span class="cov-item">🏆 国际赛事</span>
+      <span class="cov-item">🇪🇺 欧洲游艇</span>
+      <span class="cov-item">🌎 美洲帆船</span>
+      <span class="cov-item">🌏 东南亚</span>
+      <span class="cov-item">🔧 装备科技</span>
+    </div>
+    <button class="cta-btn" id="fetchBtn">⚓ 获取今日简报</button>
+    <div class="wave" style="margin-top:24px">〰〰〰〰〰〰〰〰〰〰</div>
+  </div>`;
+}
+ 
+function renderLoading() {
+  document.getElementById('app').innerHTML = `<div class="loading-box">
+    <div class="spinner"></div>
+    <div class="loading-text">正在搜索全球帆船资讯...</div>
+    <div class="loading-hint">扫描 SailGP · America's Cup · Yachting World · Asia Sailing</div>
+    <div class="loading-hint" style="margin-top:6px">约需 20-30 秒，请稍候</div>
+  </div>`;
+}
+ 
+function renderError(msg) {
+  document.getElementById('app').innerHTML = `<div class="error-box">
+    <div>⚠️ ${msg}</div>
+    <button class="retry-btn" id="fetchBtn">重试</button>
+  </div>`;
+  attachEvents();
+}
+ 
+function renderResults() {
+  const all = data.headlines || [];
+  const filtered = filter === 'all' ? all : all.filter(h => h.category === filter);
+  const cats = [...new Set(all.map(h => h.category))];
+  const regionCounts = {};
+  all.forEach(h => { regionCounts[h.region] = (regionCounts[h.region] || 0) + 1; });
+ 
+  return `<div class="results">
+    <div class="highlight">
+      <span class="hl-label">📡 今日头条</span>
+      <span class="hl-text">${data.highlight || ''}</span>
+    </div>
+    <div class="stats-row">
+      <div class="stat-chip"><span class="stat-num">${all.length}</span>条资讯</div>
+      ${Object.entries(regionCounts).map(([r, n]) => {
+        const s = regionStyle[r] || { color: '#aaa' };
+        return `<div class="stat-chip" style="color:${s.color}"><span class="stat-num">${n}</span>${r}</div>`;
+      }).join('')}
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn${filter==='all'?' active':''}" data-f="all">全部 (${all.length})</button>
+      ${cats.map(c => `<button class="filter-btn${filter===c?' active':''}" data-f="${c}">${catLabel[c]||c} (${all.filter(h=>h.category===c).length})</button>`).join('')}
+    </div>
+    <div class="card-grid">
+      ${filtered.map(item => {
+        const rs = regionStyle[item.region] || { bg:'#aaa2', color:'#aaa', border:'#aaa4' };
+        return `<div class="card">
+          <div class="card-meta">
+            <span class="region-tag" style="background:${rs.bg};color:${rs.color};border-color:${rs.border}">${item.region}</span>
+            <span class="source-tag">${item.source||''}</span>
+            <span>${impLabel[item.importance]||''}</span>
+          </div>
+          <div class="card-title">${item.title||''}</div>
+          <div class="card-en">${item.title_en||''}</div>
+          <div class="card-summary">${item.summary||''}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="refresh-row">
+      <button class="refresh-btn" id="fetchBtn">🔄 刷新获取最新资讯</button>
+    </div>
+  </div>`;
+}
+ 
+function attachEvents() {
+  document.getElementById('fetchBtn')?.addEventListener('click', doFetch);
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => { filter = btn.dataset.f; render(); });
+  });                
+}
+ 
+async function doFetch() {
+  renderLoading();            
+  try {            
+    const res = await fetch('/api/fetch-news', { method: 'POST' });
+    const json = await res.json();
+    if (json.error) throw new Error(json.error);
+    if (!json.headlines) throw new Error('数据格式异常');
+    data = json;
+    filter = 'all';
+    render();            
+  } catch (e) {
+    renderError('获取失败：' + e.message);
+  }
+}
+ 
+render();            
+</script>            
+</body>            
+</html>            
